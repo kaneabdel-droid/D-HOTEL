@@ -17,6 +17,10 @@ import {
   Compass,
   UtensilsCrossed,
   Layers,
+  HardDrive,
+  Download,
+  Apple,
+  Smartphone,
 } from "lucide-react";
 import { useTranslation } from "@/lib/i18n";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
@@ -246,6 +250,59 @@ export default function TarifsDHotelPage() {
           })}
         </div>
       </div>
+
+      {/* Option Local — 100 % Hors-ligne */}
+      <section id="local" className="max-w-5xl mx-auto px-4 sm:px-6 pb-16">
+        <div className="rounded-3xl border border-amber-500/30 bg-slate-900/70 p-8 sm:p-10 space-y-8">
+          <div className="text-center max-w-3xl mx-auto space-y-3">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 px-3 py-1 text-xs font-bold uppercase text-amber-400">
+              <HardDrive className="w-3.5 h-3.5" /> Option Local · 100 % Hors-ligne
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-bold text-white">D-HOTEL Local — Installez sur PC, Mac &amp; Mobile</h2>
+            <p className="text-sm text-slate-400">
+              Réception, chambres, POS restaurant/bar, économat et factures PDF disponibles même sans Internet, avec essai gratuit 7 jours inclus.
+            </p>
+            <div className="flex flex-wrap justify-center gap-3 pt-2">
+              <a href="/downloads/D-HOTEL-Local-Setup.exe" download className="inline-flex items-center gap-2 rounded-xl bg-amber-500 px-5 py-2.5 text-xs font-bold text-slate-950 shadow hover:bg-amber-400">
+                <Download className="w-4 h-4" /> Installer sur Windows (.exe)
+              </a>
+              <a href="/downloads/D-HOTEL-Local-Installer-Mac.command" download className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-950 px-5 py-2.5 text-xs font-bold text-slate-100 hover:border-amber-500">
+                <Apple className="w-4 h-4" /> Installer sur Mac (.command)
+              </a>
+              <a href="/local-app/index.html" className="inline-flex items-center gap-2 rounded-xl border border-amber-500/40 bg-amber-500/10 px-5 py-2.5 text-xs font-bold text-amber-300 hover:bg-amber-500/20">
+                <Smartphone className="w-4 h-4" /> Ouvrir / Installer sur Mobile
+              </a>
+            </div>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            {[
+              { id: "auberge", name: "Auberge & Résidence Local", sub: "Chambres, cases, bungalows, réception & facturation", unlimited: "550 000 F", tranche: "2 × 275 000 F", annual: "150 000 F/an", monthly: "12 500 F/mois" },
+              { id: "hotel", name: "Hôtel & Resort Local (Complet)", sub: "Chambres illimitées + POS Restaurant/Bar, MICE, Économat & SYSCOHADA", unlimited: "750 000 F", tranche: "2 × 375 000 F", annual: "200 000 F/an", monthly: "17 500 F/mois", popular: true },
+            ].map((p) => (
+              <div key={p.id} className={`rounded-2xl border p-6 flex flex-col justify-between space-y-5 ${p.popular ? "border-amber-500 bg-slate-950/90" : "border-slate-800 bg-slate-950/60"}`}>
+                <div className="space-y-3">
+                  <h3 className="text-lg font-bold text-white">{p.name}</h3>
+                  <p className="text-xs text-slate-400">{p.sub}</p>
+                  <div className="rounded-xl bg-amber-500/10 border border-amber-500/20 p-4 space-y-1">
+                    <p className="text-[11px] uppercase font-bold text-amber-400">Licence illimitée (à vie)</p>
+                    <p className="text-3xl font-black text-white">{p.unlimited}</p>
+                    <p className="text-xs text-slate-400">ou {p.tranche}</p>
+                  </div>
+                  <div className="text-xs space-y-1.5 pt-1 text-slate-300">
+                    <p className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-amber-400 shrink-0" /> Abonnement annuel : <strong className="text-white">{p.annual}</strong></p>
+                    <p className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-amber-400 shrink-0" /> Option mensuelle : <strong className="text-white">{p.monthly}</strong></p>
+                    <p className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-amber-400 shrink-0" /> Essai gratuit 7 jours inclus</p>
+                  </div>
+                </div>
+                <Link href={`/checkout-local?plan=${p.id}`} className="w-full text-center rounded-xl bg-amber-500 px-4 py-3 text-xs font-bold text-slate-950 hover:bg-amber-400">
+                  Commander {p.name}
+                </Link>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* Support & Engagements */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 pb-20">

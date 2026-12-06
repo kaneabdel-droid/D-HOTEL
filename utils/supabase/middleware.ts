@@ -17,6 +17,11 @@ const PUBLIC_PREFIXES = [
   "/decouvrir-dhotel",
   "/guide",
   "/tarifs",
+  "/checkout-local",
+  "/downloads",
+  "/local-app",
+  "/api/checkout/local",
+  "/api/admin",
 ];
 
 export async function updateSession(request: NextRequest) {
@@ -28,7 +33,7 @@ export async function updateSession(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Webhooks et crons
-  if (pathname.startsWith('/api/cron') || pathname.startsWith('/api/webhooks')) {
+  if (pathname.startsWith('/api/cron') || pathname.startsWith('/api/webhooks') || pathname.startsWith('/api/checkout/local') || pathname.startsWith('/api/admin')) {
     return supabaseResponse;
   }
 

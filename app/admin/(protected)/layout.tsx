@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
-import { LayoutDashboard, Building2, Wallet, Settings, LogOut, LayoutGrid, Hotel } from 'lucide-react'
+import { LayoutDashboard, Building2, Wallet, Settings, LogOut, LayoutGrid, Hotel, KeyRound } from 'lucide-react'
 import { getSharedAdminUser } from '@/utils/supabase/admin-identity'
 import { isAdminEmail } from '@/lib/admin/auth'
 
@@ -18,6 +18,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     { href: '/admin/hotel', label: 'Tableau de bord D-HOTEL', icon: LayoutDashboard },
     { href: '/admin/etablissements', label: 'Établissements Hôteliers', icon: Building2 },
     { href: '/admin/abonnements', label: 'Abonnements & Licences', icon: Wallet },
+    { href: '/admin/licences', label: 'Licences Locales', icon: KeyRound },
     { href: '/admin/passerelles', label: 'Passerelles Maketou & Chariow', icon: Settings },
   ]
 
