@@ -21,6 +21,7 @@ const PUBLIC_PREFIXES = [
   "/downloads",
   "/local-app",
   "/api/checkout/local",
+  "/api/local-bridge",
   "/api/admin",
 ];
 
@@ -33,7 +34,7 @@ export async function updateSession(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Webhooks et crons
-  if (pathname.startsWith('/api/cron') || pathname.startsWith('/api/webhooks') || pathname.startsWith('/api/checkout/local') || pathname.startsWith('/api/admin')) {
+  if (pathname.startsWith('/api/cron') || pathname.startsWith('/api/webhooks') || pathname.startsWith('/api/checkout/local') || pathname.startsWith('/api/local-bridge') || pathname.startsWith('/api/admin')) {
     return supabaseResponse;
   }
 
