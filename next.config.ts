@@ -15,7 +15,10 @@ const contentSecurityPolicy = [
   "frame-ancestors 'none'",
 ].join("; ");
 
+const isDembaLocalMode = process.env.DEMBA_LOCAL_MODE === '1';
+
 const nextConfig: NextConfig = {
+  ...(isDembaLocalMode ? { output: 'standalone' as const } : {}),
   experimental: {
     serverActions: { bodySizeLimit: "5mb" },
   },
@@ -30,6 +33,7 @@ const nextConfig: NextConfig = {
     ],
   },
   async headers() {
+    if (isDembaLocalMode) return [];
     return [
       {
         source: "/:path*",

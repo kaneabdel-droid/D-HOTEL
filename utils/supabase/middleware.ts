@@ -26,6 +26,10 @@ const PUBLIC_PREFIXES = [
 ];
 
 export async function updateSession(request: NextRequest) {
+  if (process.env.DEMBA_LOCAL_MODE === '1') {
+    if (request.nextUrl.pathname === '/' || request.nextUrl.pathname === '/login') { const url = request.nextUrl.clone(); url.pathname = '/dashboard'; return NextResponse.redirect(url) }
+    return NextResponse.next({ request })
+  }
   // 1. Bouclier de sécurité anti-intrusion
   const reponseSecurite = verifierSecuriteRequete(request);
   if (reponseSecurite) return reponseSecurite;
