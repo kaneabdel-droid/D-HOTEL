@@ -31,6 +31,7 @@ import {
   getComptesMarchandsDirects,
 } from "@/lib/paiement-direct-storage";
 import { ModalEncaissementDirect } from "@/components/ModalEncaissementDirect";
+import { ComptesMarchandsDirectsTab } from "@/components/ComptesMarchandsDirectsTab";
 import { formatXOF } from "@/lib/utils";
 
 export default function EncaissementsDirectsPage() {
@@ -333,6 +334,20 @@ export default function EncaissementsDirectsPage() {
             </tbody>
           </table>
         </div>
+      </div>
+
+      {/* ── CONFIGURATION DES COMPTES & TERMINAUX MARCHANDS ── */}
+      <div className="space-y-3">
+        <div>
+          <h2 className="text-lg font-bold text-foreground">Comptes Électroniques, QR Codes & Terminaux TPE</h2>
+          <p className="text-xs text-foreground-muted">
+            Configurez vos numéros Wave/Orange Money, vos RIB bancaires et importez vos QR Codes marchands officiels.
+          </p>
+        </div>
+        <ComptesMarchandsDirectsTab
+          comptes={comptes}
+          onRefresh={() => setComptes(getComptesMarchandsDirects())}
+        />
       </div>
 
       {/* ── MODALE NOUVEL ENCAISSEMENT DIRECT LIBRE ── */}

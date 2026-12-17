@@ -391,11 +391,11 @@ export function ModalEncaissementDirect({
                   <div className="flex flex-col sm:flex-row items-center gap-4">
                     {/* QR Code Wave */}
                     <div className="p-2 bg-white rounded-2xl border-2 border-[#1E3A8A]/30 shadow-xs shrink-0 text-center">
-                      {waveQrUrl ? (
+                      {(compteWave?.qrCodeImage || waveQrUrl) ? (
                         <img
-                          src={waveQrUrl}
+                          src={compteWave?.qrCodeImage || waveQrUrl}
                           alt="QR Code Wave Marchand"
-                          className="w-36 h-36 mx-auto rounded-lg"
+                          className="w-36 h-36 mx-auto rounded-lg object-contain"
                         />
                       ) : (
                         <div className="w-36 h-36 bg-slate-100 flex items-center justify-center rounded-lg">
@@ -403,7 +403,7 @@ export function ModalEncaissementDirect({
                         </div>
                       )}
                       <span className="text-[10px] font-bold text-[#1E3A8A] block mt-1">
-                        Scanner avec Wave
+                        {compteWave?.qrCodeImage ? "QR Marchand officiel" : "Scanner avec Wave"}
                       </span>
                     </div>
 
@@ -467,11 +467,11 @@ export function ModalEncaissementDirect({
                   <div className="flex flex-col sm:flex-row items-center gap-4">
                     {/* QR Code OM */}
                     <div className="p-2 bg-white rounded-2xl border-2 border-[#EA580C]/30 shadow-xs shrink-0 text-center">
-                      {omQrUrl ? (
+                      {(compteOm?.qrCodeImage || omQrUrl) ? (
                         <img
-                          src={omQrUrl}
+                          src={compteOm?.qrCodeImage || omQrUrl}
                           alt="QR Code Orange Money"
-                          className="w-36 h-36 mx-auto rounded-lg"
+                          className="w-36 h-36 mx-auto rounded-lg object-contain"
                         />
                       ) : (
                         <div className="w-36 h-36 bg-slate-100 flex items-center justify-center rounded-lg">
@@ -545,6 +545,41 @@ export function ModalEncaissementDirect({
               {/* ── 3. ONGLET TPE CARTE BANCAIRE ── */}
               {methodeActive === "tpe_carte" && (
                 <div className="p-4 rounded-2xl border border-slate-200 bg-white space-y-4">
+                  {(compteTpeActuel?.numeroOuCode || compteTpeActuel?.ribOuIban) && (
+                    <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1 text-xs">
+                      {compteTpeActuel?.numeroOuCode && (
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-slate-500">N° TPE / Compte :</span>
+                          <div className="flex items-center gap-1.5">
+                            <span className="font-mono font-bold text-slate-900">{compteTpeActuel.numeroOuCode}</span>
+                            <button
+                              type="button"
+                              onClick={() => handleCopier(compteTpeActuel.numeroOuCode, "N° TPE / Compte")}
+                              className="text-slate-400 hover:text-slate-700 p-0.5"
+                            >
+                              <Copy className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        </div>
+                      )}
+                      {compteTpeActuel?.ribOuIban && (
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-slate-500">RIB / IBAN :</span>
+                          <div className="flex items-center gap-1.5">
+                            <span className="font-mono font-semibold text-slate-900">{compteTpeActuel.ribOuIban}</span>
+                            <button
+                              type="button"
+                              onClick={() => handleCopier(compteTpeActuel.ribOuIban || "", "RIB / IBAN")}
+                              className="text-slate-400 hover:text-slate-700 p-0.5"
+                            >
+                              <Copy className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                       <label className="block font-bold text-slate-700 mb-1">

@@ -12,6 +12,8 @@ export interface CompteMarchandDirect {
   pointDeVente: string;
   actif: boolean;
   qrCodeData?: string;
+  qrCodeImage?: string;
+  ribOuIban?: string;
   instructions?: string;
 }
 
@@ -187,6 +189,20 @@ export function saveComptesMarchandsDirects(comptes: CompteMarchandDirect[]): vo
   } catch (e) {
     console.warn('Erreur sauvegarde comptes marchands:', e);
   }
+}
+
+export function saveCompteMarchandDirect(compte: CompteMarchandDirect): void {
+  if (typeof window === 'undefined') return;
+  const existants = getComptesMarchandsDirects();
+  const idx = existants.findIndex((c) => c.id === compte.id);
+  const maj = idx >= 0 ? existants.map((c, i) => (i === idx ? compte : c)) : [compte, ...existants];
+  saveComptesMarchandsDirects(maj);
+}
+
+export function supprimerCompteMarchandDirect(id: string): void {
+  if (typeof window === 'undefined') return;
+  const existants = getComptesMarchandsDirects();
+  saveComptesMarchandsDirects(existants.filter((c) => c.id !== id));
 }
 
 export function getTransactionsDirectes(): TransactionDirecte[] {
