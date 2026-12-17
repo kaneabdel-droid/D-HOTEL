@@ -278,12 +278,29 @@ export default function EncaissementsDirectsPage() {
             </thead>
             <tbody className="divide-y divide-surface-border">
               {transactionsFiltrees.length === 0 ? (
-                <tr>
-                  <td colSpan={8} className="py-8 text-center text-foreground-muted">
-                    Aucune transaction trouvée pour ces filtres.
-                  </td>
-                </tr>
-              ) : (
+                    <>
+                      <tr className="opacity-50 italic bg-surface-raised/40 select-none pointer-events-none">
+                        <td className="p-3">
+                          <span className="inline-block text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 mb-0.5">
+                            Exemple filigrane
+                          </span>
+                          <span className="font-mono text-foreground-muted block">EX-2026-001</span>
+                        </td>
+                        <td className="p-3 text-foreground-muted">Ex : Client comptoir</td>
+                        <td className="p-3 text-foreground-muted">Ex : Wave Direct (0 %)</td>
+                        <td className="p-3 font-mono text-foreground-muted">W-XXXXXXXXXX</td>
+                        <td className="p-3 text-right font-mono text-foreground-muted">25 000 FCFA</td>
+                        <td className="p-3 text-right font-mono text-emerald-600/70">+625 FCFA</td>
+                        <td className="p-3 text-foreground-muted">—</td>
+                        <td className="p-3 text-center text-[10px] text-foreground-muted">Aperçu</td>
+                      </tr>
+                      <tr>
+                        <td colSpan={8} className="p-4 text-center text-xs text-foreground-muted">
+                          Aucune transaction réelle enregistrée pour le moment — l&apos;exemple en filigrane ci-dessus n&apos;est pas comptabilisé dans vos totaux.
+                        </td>
+                      </tr>
+                    </>
+                  ) : (
                 transactionsFiltrees.map((tx) => (
                   <tr key={tx.id} className="hover:bg-surface-muted/30 transition-colors">
                     <td className="py-3 px-3 font-medium whitespace-nowrap">

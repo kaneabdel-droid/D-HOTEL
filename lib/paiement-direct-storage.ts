@@ -168,18 +168,36 @@ export const TRANSACTIONS_DIRECTES_DEFAUT: TransactionDirecte[] = [
   },
 ];
 
+
+export function isDemoEncaissementContext(): boolean {
+  if (typeof window === 'undefined') return false;
+  return (
+    window.location.pathname.startsWith('/demo') ||
+    window.location.search.includes('demo=1')
+  );
+}
+
 export function getComptesMarchandsDirects(): CompteMarchandDirect[] {
-  if (typeof window === 'undefined') return COMPTES_MARCHANDS_DEFAUT;
+  if (typeof window === 'undefined') return [];
+  if (isDemoEncaissementContext()) return COMPTES_MARCHANDS_DEFAUT;
   try {
     const raw = localStorage.getItem(STORAGE_KEY_COMPTES);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    const cleaned = parsed.filter(
+      (c: CompteMarchandDirect) =>
+        !COMPTES_MARCHANDS_DEFAUT.some(
+          (d) => d.id === c.id && d.numeroOuCode === c.numeroOuCode
+        )
+    );
+    if (cleaned.length !== parsed.length) {
+      localStorage.setItem(STORAGE_KEY_COMPTES, JSON.stringify(cleaned));
     }
-  } catch (e) {
-    console.warn('Erreur lecture comptes marchands:', e);
+    return cleaned;
+  } catch {
+    return [];
   }
-  return COMPTES_MARCHANDS_DEFAUT;
 }
 
 export function saveComptesMarchandsDirects(comptes: CompteMarchandDirect[]): void {
@@ -206,17 +224,23 @@ export function supprimerCompteMarchandDirect(id: string): void {
 }
 
 export function getTransactionsDirectes(): TransactionDirecte[] {
-  if (typeof window === 'undefined') return TRANSACTIONS_DIRECTES_DEFAUT;
+  if (typeof window === 'undefined') return [];
+  if (isDemoEncaissementContext()) return TRANSACTIONS_DIRECTES_DEFAUT;
   try {
     const raw = localStorage.getItem(STORAGE_KEY_TRANSACTIONS);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) return parsed;
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    const cleaned = parsed.filter(
+      (t: TransactionDirecte) => !TRANSACTIONS_DIRECTES_DEFAUT.some((d) => d.id === t.id)
+    );
+    if (cleaned.length !== parsed.length) {
+      localStorage.setItem(STORAGE_KEY_TRANSACTIONS, JSON.stringify(cleaned));
     }
-  } catch (e) {
-    console.warn('Erreur lecture transactions directes:', e);
+    return cleaned;
+  } catch {
+    return [];
   }
-  return TRANSACTIONS_DIRECTES_DEFAUT;
 }
 
 export function saveTransactionsDirectes(transactions: TransactionDirecte[]): void {
